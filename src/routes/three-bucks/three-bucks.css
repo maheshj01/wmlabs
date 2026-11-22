@@ -11,14 +11,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Faint ledger lines behind the hero, fading out towards the edges. */
-.tb-ledger {
-  background-image: linear-gradient(#ebe7df 1px, transparent 1px);
-  background-size: 100% 34px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 25%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 25%, transparent 75%);
-}
-
 /* ---- Scroll reveals ---- */
 .tb-reveal {
   opacity: 0;
@@ -143,6 +135,117 @@
   }
 }
 
+/* ---- Scattered bills backdrop ---- */
+.tb-bills {
+  --px: 0;
+  --py: 0;
+}
+
+/* Nearer bills lean further from the cursor. */
+.tb-bill-lean {
+  transform: translate3d(calc(var(--px) * var(--depth) * -36px), calc(var(--py) * var(--depth) * -28px), 0);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tb-bill-drift {
+  animation: tb-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes tb-drift {
+  from {
+    transform: translate(-10px, 8px) rotate(-3deg);
+  }
+
+  to {
+    transform: translate(10px, -10px) rotate(3deg);
+  }
+}
+
+/* Keep the middle of a section clear for the words. */
+.tb-bills--hero {
+  -webkit-mask-image: radial-gradient(ellipse 46% 52% at 32% 46%, transparent 35%, #000 80%);
+  mask-image: radial-gradient(ellipse 46% 52% at 32% 46%, transparent 35%, #000 80%);
+}
+
+/* On phones the words fill the width, so clear a wider band. */
+@media (max-width: 639px) {
+  .tb-bills--hero {
+    opacity: 0.7;
+    -webkit-mask-image: radial-gradient(ellipse 85% 42% at 50% 34%, transparent 45%, #000 90%);
+    mask-image: radial-gradient(ellipse 85% 42% at 50% 34%, transparent 45%, #000 90%);
+  }
+}
+
+.tb-bills--dark {
+  -webkit-mask-image: radial-gradient(ellipse 50% 60% at 30% 50%, transparent 30%, #000 85%);
+  mask-image: radial-gradient(ellipse 50% 60% at 30% 50%, transparent 30%, #000 85%);
+}
+
+/* ---- The logo's bills fanning out ---- */
+.tb-fan-bill {
+  transform-origin: 50px 58px;
+  transition: transform 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.35);
+}
+
+/* ---- Try-it phone ---- */
+.tb-noscroll {
+  scrollbar-width: none;
+}
+
+.tb-noscroll::-webkit-scrollbar {
+  display: none;
+}
+
+.tb-screen {
+  animation: tb-screen-in 0.35s ease-out;
+}
+
+@keyframes tb-screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tb-grow {
+  transform-origin: bottom;
+  animation: tb-grow 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes tb-grow {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* A soft ring on the + button invites the first tap. */
+.tb-fab {
+  animation: tb-ring 2.4s ease-out 1.2s 3;
+}
+
+@keyframes tb-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(29, 122, 82, 0.5);
+  }
+
+  70% {
+    box-shadow: 0 0 0 14px rgba(29, 122, 82, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(29, 122, 82, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tb-reveal {
     opacity: 1 !important;
@@ -154,12 +257,18 @@
   .tb-marquee-track,
   .tb-caret,
   .tb-pop,
-  .tb-spin {
+  .tb-spin,
+  .tb-bill-drift,
+  .tb-screen,
+  .tb-grow,
+  .tb-fab {
     animation: none !important;
   }
 
   .tb-bar,
-  .tb-fan > * {
+  .tb-fan > *,
+  .tb-bill-lean,
+  .tb-fan-bill {
     transition: none !important;
   }
 }

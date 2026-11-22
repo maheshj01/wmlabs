@@ -14,7 +14,9 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { useDocumentHead } from "../../useDocumentHead";
 import { useInView, useParallax } from "../epoch/landing/hooks";
+import { BillsBackdrop, FannedMark } from "./art";
 import { BucketsDemo, KIND, QUICK_ENTRIES, QuickEntryCard, SplitDemo, SyncCard } from "./demos";
+import { TryItPhone } from "./TryItPhone";
 import { APP_STORE_URL, PLAY_URL, isPublished } from "./stores";
 import "./three-bucks.css";
 
@@ -50,6 +52,7 @@ const ThreeBucksLanding: React.FC = () => {
       <Nav />
       <Hero />
       <Marquee />
+      <TryIt />
       <NotSpending />
       <EveryYear />
       <SplitBills />
@@ -210,10 +213,11 @@ const Nav: React.FC = () => (
 
 const Hero: React.FC = () => (
   <div className="relative">
-    <div className="tb-ledger pointer-events-none absolute inset-0 -top-20" aria-hidden />
+    <BillsBackdrop className="tb-bills--hero -top-20" />
     <Section className="relative grid items-center gap-14 !pt-12 sm:!pt-20 lg:grid-cols-[1.1fr_1fr]">
       <div>
         <Reveal>
+          <FannedMark size={64} className="mb-7" />
           <Eyebrow>Expense tracker · iPhone and Android</Eyebrow>
           <h1 className="mt-5 text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
             Know where
@@ -277,6 +281,26 @@ const Marquee: React.FC = () => {
     </div>
   );
 };
+
+const TryIt: React.FC = () => (
+  <Section id="try-it" className="grid items-center gap-14 lg:grid-cols-[1fr_auto]">
+    <Reveal>
+      <Feature
+        eyebrow="Try it"
+        title="Take it for a spin."
+        body="This is a working copy of the app with sample data. Tap the + and type something like “costco 46 split”, then watch the totals move. Nothing you type leaves this page."
+        points={[
+          "No time to type? Tap one of the suggestions",
+          "Put money into VOO and watch your budget not move",
+          "Activity, People and History work too",
+        ]}
+      />
+    </Reveal>
+    <Reveal delay={150}>
+      <TryItPhone />
+    </Reveal>
+  </Section>
+);
 
 const NotSpending: React.FC = () => (
   <Section className="grid items-center gap-16 lg:grid-cols-2">
@@ -414,8 +438,9 @@ const Plan: React.FC = () => (
 );
 
 const Offline: React.FC = () => (
-  <div className="bg-tb-ink text-tb-paper">
-    <Section className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
+  <div className="relative overflow-hidden bg-tb-ink text-tb-paper">
+    <BillsBackdrop tone="ink" count={18} seed={11} className="tb-bills--dark" />
+    <Section className="relative grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
       <Reveal>
         <Eyebrow className="text-[#45C487]">Offline first</Eyebrow>
         <h2 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl">
@@ -447,7 +472,7 @@ const Offline: React.FC = () => (
 const FinalCta: React.FC = () => (
   <Section className="text-center">
     <Reveal>
-      <img src={ICON} alt="" width={80} height={80} className="mx-auto h-20 w-20" loading="lazy" />
+      <FannedMark size={88} className="mx-auto" />
       <h2 className="mx-auto mt-8 max-w-3xl text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
         Every buck, accounted for.
         <span className="block text-tb-lived">In one line.</span>
