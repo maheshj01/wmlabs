@@ -99,12 +99,12 @@ interface Sample {
 }
 
 const SAMPLES: Sample[] = [
-  { text: "costco 46 split", note: "Costco", emoji: "🛒", tile: "#E8F3E4", category: "Food", kind: "lived", cents: 4600, split: 2 },
-  { text: "VOO 1250", note: "VOO", emoji: "📈", tile: "#E7EBFF", category: "Investment", kind: "invested", cents: 125000 },
-  { text: "kroger 18.42", note: "Kroger", emoji: "🛒", tile: "#E8F3E4", category: "Food", kind: "lived", cents: 1842 },
-  { text: "paycheck 3605", note: "Paycheck", emoji: "💼", tile: "#FBF0DC", category: "Salary", kind: "earned", cents: 360500 },
-  { text: "gas 41.20", note: "Gas", emoji: "🚗", tile: "#E3EEFB", category: "Car", kind: "lived", cents: 4120 },
-  { text: "rent 1166", note: "Rent", emoji: "🏠", tile: "#EDE9FB", category: "Housing", kind: "lived", cents: 116600 },
+  { text: "costco 52 split", note: "Costco", emoji: "🛒", tile: "#E8F3E4", category: "Food", kind: "lived", cents: 5200, split: 2 },
+  { text: "VOO 400", note: "VOO", emoji: "📈", tile: "#E7EBFF", category: "Investment", kind: "invested", cents: 40000 },
+  { text: "trader joes 23.80", note: "Trader joes", emoji: "🛒", tile: "#E8F3E4", category: "Food", kind: "lived", cents: 2380 },
+  { text: "paycheck 2100", note: "Paycheck", emoji: "💼", tile: "#FBF0DC", category: "Salary", kind: "earned", cents: 210000 },
+  { text: "gas 38.60", note: "Gas", emoji: "🚗", tile: "#E3EEFB", category: "Car", kind: "lived", cents: 3860 },
+  { text: "rent 1450", note: "Rent", emoji: "🏠", tile: "#EDE9FB", category: "Housing", kind: "lived", cents: 145000 },
 ];
 
 export const QUICK_ENTRIES = SAMPLES;
@@ -167,7 +167,8 @@ export const QuickEntryCard: React.FC = () => {
 /* Investing isn't spending                                            */
 /* ------------------------------------------------------------------ */
 
-const MONTH = { lived: 132140, invested: 381000, earned: 721000, budget: 234000 };
+// Made-up numbers for a month with a big investment.
+const MONTH = { lived: 164250, invested: 250000, earned: 420000, budget: 200000 };
 
 const Bar: React.FC<{ label: string; cents: number; of: number; kind: Kind | "warn"; note: string }> = ({
   label,

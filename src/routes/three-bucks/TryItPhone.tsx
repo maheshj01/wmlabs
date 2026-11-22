@@ -74,24 +74,28 @@ const TODAY = NOW.getDate();
 const MONTH = NOW.toLocaleString("en-US", { month: "long" });
 const MONTH_SHORT = NOW.toLocaleString("en-US", { month: "short" });
 const DAYS_IN_MONTH = new Date(NOW.getFullYear(), NOW.getMonth() + 1, 0).getDate();
-const BUDGET = 234000;
+const BUDGET = 273000;
 
 const day = (d: number) => Math.min(d, TODAY);
 
+/** A made-up month, the same one the app's screenshots show. */
 const SEED: Entry[] = [
-  { id: 1, note: "Rent and water", cat: "housing", cents: 116600, split: 1, back: false, day: day(1) },
-  { id: 2, note: "Paycheck", cat: "salary", cents: 360500, split: 1, back: false, day: day(1) },
-  { id: 3, note: "Wifi", cat: "bills", cents: 4000, split: 1, back: false, day: day(2) },
-  { id: 4, note: "VOO and QQQ", cat: "invest", cents: 125000, split: 1, back: false, day: day(3) },
-  { id: 5, note: "Rent share back", cat: "housing", cents: 50000, split: 1, back: true, day: day(5) },
-  { id: 6, note: "Costco", cat: "food", cents: 4610, split: 2, back: false, day: day(6) },
-  { id: 7, note: "Electricity", cat: "bills", cents: 3367, split: 1, back: false, day: day(8) },
-  { id: 8, note: "Dominos", cat: "food", cents: 1050, split: 1, back: false, day: day(9) },
-  { id: 9, note: "Gas · 10 gal", cat: "car", cents: 4120, split: 1, back: false, day: day(11) },
-  { id: 10, note: "Kroger", cat: "food", cents: 1842, split: 1, back: false, day: day(13) },
+  { id: 1, note: "Rent", cat: "housing", cents: 145000, split: 1, back: false, day: day(1) },
+  { id: 2, note: "Paycheck", cat: "salary", cents: 210000, split: 1, back: false, day: day(1) },
+  { id: 3, note: "Internet", cat: "bills", cents: 5500, split: 1, back: false, day: day(2) },
+  { id: 4, note: "Index fund", cat: "invest", cents: 40000, split: 1, back: false, day: day(3) },
+  { id: 5, note: "Utilities share back", cat: "bills", cents: 4500, split: 1, back: true, day: day(5) },
+  { id: 6, note: "Costco", cat: "food", cents: 5280, split: 2, back: false, day: day(6) },
+  { id: 7, note: "Electricity", cat: "bills", cents: 6125, split: 1, back: false, day: day(8) },
+  { id: 8, note: "Thai takeout", cat: "food", cents: 1475, split: 1, back: false, day: day(9) },
+  { id: 9, note: "Gas", cat: "car", cents: 3860, split: 1, back: false, day: day(11) },
+  { id: 10, note: "Trader Joe’s", cat: "food", cents: 2380, split: 1, back: false, day: day(13) },
+  { id: 11, note: "Phone plan", cat: "bills", cents: 3200, split: 1, back: false, day: day(14) },
+  { id: 12, note: "Movie", cat: "fun", cents: 1800, split: 1, back: false, day: day(15) },
+  { id: 13, note: "Paycheck", cat: "salary", cents: 210000, split: 1, back: false, day: day(16) },
 ];
 
-const TRY = ["costco 46 split", "tacos 18", "VOO 500", "uber 23.40", "paycheck 1800"];
+const TRY = ["costco 52 split", "tacos 18", "VOO 250", "uber 23.40", "paycheck 2100"];
 
 type Tab = "home" | "activity" | "people" | "history";
 
@@ -410,14 +414,15 @@ const PeopleScreen: React.FC = () => (
   </div>
 );
 
-const MONTHS = [1416, 1253, 1427, 1211, 1057, 1041, 1404, 1217, 1915, 1569, 1300, 1280];
-const INVEST = [305, 300, 2750, 3810, 944, 3788, 4226, 2789, 6109, 4944, 3000, 2500];
+// Made-up monthly totals in dollars.
+const MONTHS = [1520, 1380, 1610, 1450, 1290, 1340, 1705, 1470, 1820, 1560, 1490, 1430];
+const INVEST = [400, 400, 600, 400, 900, 400, 1200, 400, 800, 400, 1500, 400];
 
 const HistoryScreen: React.FC<{ lived: number; invested: number; earned: number }> = ({ lived, invested, earned }) => {
   const m = NOW.getMonth();
   const livedYear = MONTHS.slice(0, m).reduce((a, b) => a + b, 0) * 100 + lived;
   const investYear = INVEST.slice(0, m).reduce((a, b) => a + b, 0) * 100 + invested;
-  const earnedYear = m * 721000 + earned;
+  const earnedYear = m * 420000 + earned;
   const max = Math.max(...INVEST, ...MONTHS);
   return (
     <div className="space-y-3 pt-1">
@@ -460,15 +465,15 @@ const HistoryScreen: React.FC<{ lived: number; invested: number; earned: number 
         <div className="mt-2 grid grid-cols-3 gap-2 text-[10px]">
           <div>
             <p className="text-tb-lived">Lived</p>
-            <p className="tb-num text-[12.5px] font-semibold">$16,092</p>
+            <p className="tb-num text-[12.5px] font-semibold">$18,065</p>
           </div>
           <div>
             <p className="text-tb-invested">Invested</p>
-            <p className="tb-num text-[12.5px] font-semibold">$35,465</p>
+            <p className="tb-num text-[12.5px] font-semibold">$7,800</p>
           </div>
           <div>
             <p className="text-tb-earned">Earned</p>
-            <p className="tb-num text-[12.5px] font-semibold">$86,520</p>
+            <p className="tb-num text-[12.5px] font-semibold">$50,400</p>
           </div>
         </div>
         <p className="mt-2 text-[10.5px] text-tb-muted">Average month this year vs last: ↓ 4% lived</p>
@@ -541,7 +546,7 @@ const AddSheet: React.FC<{ onClose: () => void; onSave: (e: Omit<Entry, "id" | "
         <input
           value={note}
           onChange={(e) => onNote(e.target.value)}
-          placeholder="Type it all: costco 46 split"
+          placeholder="Type it all: costco 52 split"
           className="min-w-0 flex-1 bg-transparent text-[12.5px] outline-none placeholder:text-tb-muted"
         />
       </label>

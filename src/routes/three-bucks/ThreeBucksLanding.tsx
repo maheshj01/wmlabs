@@ -227,7 +227,7 @@ const Hero: React.FC = () => (
         </Reveal>
         <Reveal delay={120}>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-tb-muted">
-            Type “costco 46 split” and you’re done. Three Bucks fills in the amount, the split and the
+            Type “costco 52 split” and you’re done. Three Bucks fills in the amount, the split and the
             category, and keeps what you live on, what you invest and what you earn apart.
           </p>
         </Reveal>
@@ -258,11 +258,11 @@ const Hero: React.FC = () => (
 const Marquee: React.FC = () => {
   const items = [
     ...QUICK_ENTRIES,
-    { text: "verizon 28", emoji: "📱", kind: "lived" as const },
-    { text: "movie 14", emoji: "🎬", kind: "lived" as const },
-    { text: "QQQ 500", emoji: "📈", kind: "invested" as const },
-    { text: "dominos 10.50", emoji: "🍕", kind: "lived" as const },
-    { text: "rent back 500", emoji: "↩︎", kind: "lived" as const },
+    { text: "phone plan 32", emoji: "📱", kind: "lived" as const },
+    { text: "movie 18", emoji: "🎬", kind: "lived" as const },
+    { text: "QQQ 250", emoji: "📈", kind: "invested" as const },
+    { text: "thai 14.75", emoji: "🍜", kind: "lived" as const },
+    { text: "refund 24", emoji: "↩︎", kind: "lived" as const },
   ];
   const doubled = [...items, ...items];
   return (
@@ -288,10 +288,10 @@ const TryIt: React.FC = () => (
       <Feature
         eyebrow="Try it"
         title="Take it for a spin."
-        body="This is a working copy of the app with sample data. Tap the + and type something like “costco 46 split”, then watch the totals move. Nothing you type leaves this page."
+        body="This is a working copy of the app with sample data. Tap the + and type something like “costco 52 split”, then watch the totals move. Nothing you type leaves this page."
         points={[
           "No time to type? Tap one of the suggestions",
-          "Put money into VOO and watch your budget not move",
+          "Put money into VOO and watch your budget stay put",
           "Activity, People and History work too",
         ]}
       />
@@ -308,7 +308,7 @@ const NotSpending: React.FC = () => (
       <Feature
         eyebrow="Investing isn’t spending"
         title="Your best month of saving shouldn’t look like overspending."
-        body="Most apps add everything up into one scary number. Three Bucks keeps three: what you lived on, what you invested and what you earned. Put $3,800 into index funds and your budget still says you’re doing fine, because you are."
+        body="Most apps add everything up into one scary number. Three Bucks keeps three: what you lived on, what you invested and what you earned. Put $2,500 into index funds and your budget still says you’re doing fine, because you are."
         points={[
           "Every category is spending, investing or income",
           "Your budget only counts what you actually lived on",
