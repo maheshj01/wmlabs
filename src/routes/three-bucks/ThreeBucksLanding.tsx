@@ -17,6 +17,7 @@ import { useInView, useParallax } from "../epoch/landing/hooks";
 import { BillsBackdrop, FannedMark } from "./art";
 import { BucketsDemo, KIND, QUICK_ENTRIES, QuickEntryCard, SplitDemo, SyncCard } from "./demos";
 import { TryItPhone } from "./TryItPhone";
+import { isAppleDevice } from "../epoch/stores";
 import { APP_STORE_URL, PLAY_URL, isPublished } from "./stores";
 import "./three-bucks.css";
 
@@ -104,9 +105,19 @@ const StoreButtons: React.FC<{ center?: boolean }> = ({ center = false }) => {
     <div className={`flex flex-wrap items-center gap-3 ${center ? "justify-center" : ""}`}>
       {APP_STORE_URL && <StoreButton href={APP_STORE_URL} store="apple" filled size="lg" />}
       {PLAY_URL && <StoreButton href={PLAY_URL} store="play" filled={!APP_STORE_URL} size="lg" />}
+      {!APP_STORE_URL && <SoonPill store="apple" />}
+      {!PLAY_URL && <SoonPill store="play" />}
     </div>
   );
 };
+
+/** A store that isn't live yet. */
+const SoonPill: React.FC<{ store: "play" | "apple" }> = ({ store }) => (
+  <span className="inline-flex items-center gap-2.5 rounded-full border border-tb-ink/15 px-6 py-4 text-base font-medium text-tb-muted">
+    {store === "apple" ? <AppleGlyph className="h-5 w-5" /> : <PlayGlyph className="h-5 w-5" />}
+    {store === "apple" ? "iPhone coming soon" : "Android coming soon"}
+  </span>
+);
 
 const Reveal: React.FC<{ children: React.ReactNode; delay?: number; className?: string }> = ({
   children,
@@ -193,15 +204,21 @@ const Nav: React.FC = () => (
         <img src={ICON} alt="" width={32} height={32} className="h-8 w-8" />
         <span className="text-lg font-semibold tracking-tight">Three Bucks</span>
       </Link>
-      {isPublished() ? (
+      {/* The visitor's own store, or a note that it isn't live there yet. */}
+      {(isAppleDevice() ? APP_STORE_URL : PLAY_URL) ? (
         <a
-          href={(APP_STORE_URL ?? PLAY_URL) as string}
+          href={(isAppleDevice() ? APP_STORE_URL : PLAY_URL) as string}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-full bg-tb-ink px-4 py-2 text-sm font-medium text-tb-paper transition-transform hover:-translate-y-0.5"
         >
+          {isAppleDevice() ? <AppleGlyph className="h-3.5 w-3.5" /> : <PlayGlyph className="h-3.5 w-3.5" />}
           Get the app
         </a>
+      ) : isPublished() ? (
+        <span className="rounded-full bg-tb-lived-soft px-3.5 py-1.5 text-sm font-medium text-tb-lived">
+          {isAppleDevice() ? "iPhone coming soon" : "Android coming soon"}
+        </span>
       ) : (
         <span className="rounded-full bg-tb-lived-soft px-3.5 py-1.5 text-sm font-medium text-tb-lived">
           Coming soon
