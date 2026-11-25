@@ -4,6 +4,7 @@ import Constants from "./constants";
 import { useNavigate } from "react-router";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { AppleGlyph, PlayGlyph } from "./components/storeGlyphs";
 import { APPS } from "./apps";
 
 const App = () => {
@@ -17,15 +18,20 @@ const App = () => {
         <p className="text-lg mb-6 animate-fade-in delay-200">
           Explore Beautiful apps crafted with passion.
         </p>
-        <Button
-          onClick={() => {
-            window.open(Constants.playstoreLink, "_blank");
-          }}
-          variant={"playstore"}
-        >
-          {/* <IoLogoGooglePlaystore className="mr-2" /> */}
-          Download on Play Store
-        </Button>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Button asChild variant={"playstore"} size={"lg"}>
+            <a href={Constants.playstoreLink} target="_blank" rel="noopener noreferrer">
+              <PlayGlyph />
+              Get it on Google Play
+            </a>
+          </Button>
+          <Button asChild variant={"appstore"} size={"lg"}>
+            <a href={Constants.appstoreLink} target="_blank" rel="noopener noreferrer">
+              <AppleGlyph />
+              Download on the App Store
+            </a>
+          </Button>
+        </div>
 
         <section aria-labelledby="apps-heading" className="mt-14 w-full max-w-md">
           <h2 id="apps-heading" className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-white/80">
