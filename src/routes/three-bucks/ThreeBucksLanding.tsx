@@ -16,6 +16,7 @@ import { useDocumentHead } from "../../useDocumentHead";
 import { useInView, useParallax } from "../epoch/landing/hooks";
 import { BillsBackdrop, FannedMark } from "./art";
 import { BucketsDemo, KIND, QUICK_ENTRIES, QuickEntryCard, SplitDemo, SyncCard } from "./demos";
+import { PlatformProvider, PlatformSwitch, SHOT_SIZE, usePlatform } from "./platform";
 import { TryItPhone } from "./TryItPhone";
 import { isAppleDevice } from "../epoch/stores";
 import { APP_STORE_URL, PLAY_URL, isPublished } from "./stores";
@@ -42,14 +43,15 @@ const ThreeBucksLanding: React.FC = () => {
   useDocumentHead({
     title: "Three Bucks · Know where every buck goes",
     description:
-      "Log an expense in one line, keep investing apart from spending, and split bills with friends. An offline-first expense tracker for iPhone and Android.",
+      "Log an expense in one line, keep saving apart from spending, and split bills with friends. An offline-first expense tracker for iPhone and Android.",
     icon: `${process.env.PUBLIC_URL}/three-bucks/favicon.png`,
     appleTouchIcon: `${process.env.PUBLIC_URL}/three-bucks/apple-touch-icon.png`,
     themeColor: "#FAF9F6",
   });
 
   return (
-    <div className="tb-page min-h-screen overflow-x-hidden bg-tb-paper text-tb-ink">
+    <PlatformProvider>
+      <div className="tb-page min-h-screen overflow-x-hidden bg-tb-paper text-tb-ink">
       <Nav />
       <Hero />
       <Marquee />
@@ -61,7 +63,8 @@ const ThreeBucksLanding: React.FC = () => {
       <Offline />
       <FinalCta />
       <Footer />
-    </div>
+      </div>
+    </PlatformProvider>
   );
 };
 
@@ -136,24 +139,30 @@ const Reveal: React.FC<{ children: React.ReactNode; delay?: number; className?: 
   );
 };
 
-/** A framed iPhone screenshot from the app's own screenshot run. */
+/** A framed screenshot from the app's own screenshot run, on the phone
+ *  picked with the platform switch. */
 const Phone: React.FC<{ name: string; alt: string; className?: string; eager?: boolean }> = ({
   name,
   alt,
   className = "",
   eager = false,
-}) => (
-  <img
-    src={`${process.env.PUBLIC_URL}/three-bucks/ios/${name}.webp`}
-    alt={alt}
-    width={720}
-    height={1440}
-    loading={eager ? "eager" : "lazy"}
-    decoding="async"
-    draggable={false}
-    className={`tb-phone h-auto w-full select-none ${className}`}
-  />
-);
+}) => {
+  const { platform } = usePlatform();
+  const { width, height } = SHOT_SIZE[platform];
+  return (
+    <img
+      key={platform}
+      src={`${process.env.PUBLIC_URL}/three-bucks/${platform}/${name}.webp`}
+      alt={`${alt} (${platform === "ios" ? "iPhone" : "Android"})`}
+      width={width}
+      height={height}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      draggable={false}
+      className={`tb-phone tb-shot-in h-auto w-full select-none ${className}`}
+    />
+  );
+};
 
 const Eyebrow: React.FC<{ children: React.ReactNode; className?: string }> = ({
   children,
@@ -245,13 +254,16 @@ const Hero: React.FC = () => (
         <Reveal delay={120}>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-tb-muted">
             Type “costco 52 split” and you’re done. Three Bucks fills in the amount, the split and the
-            category, and keeps what you live on, what you invest and what you earn apart.
+            category, and keeps what you spend, what you save and what comes in apart.
           </p>
         </Reveal>
         <Reveal delay={240}>
           <div className="mt-9">
             <StoreButtons />
             <p className="mt-4 text-sm text-tb-muted">Free · No sign-up · No bank login</p>
+          </div>
+          <div className="mt-8">
+            <PlatformSwitch />
           </div>
         </Reveal>
       </div>
@@ -261,7 +273,7 @@ const Hero: React.FC = () => (
           <Phone
             name="08_home"
             eager
-            alt="The Three Bucks home screen: living spend against the monthly budget, this month's lived, invested and earned totals, and recent entries"
+            alt="The Three Bucks home screen: spending against the monthly budget, this month's spent, saved and earned totals, and recent entries"
           />
         </div>
         <div className="absolute -left-2 bottom-10 w-[88%] sm:-left-10">
@@ -308,7 +320,7 @@ const TryIt: React.FC = () => (
         body="This is a working copy of the app with sample data. Tap the + and type something like “costco 52 split”, then watch the totals move. Nothing you type leaves this page."
         points={[
           "No time to type? Tap one of the suggestions",
-          "Put money into VOO and watch your budget stay put",
+          "Put money into savings and watch your budget stay put",
           "Activity, People and History work too",
         ]}
       />
@@ -323,12 +335,12 @@ const NotSpending: React.FC = () => (
   <Section className="grid items-center gap-16 lg:grid-cols-2">
     <Reveal>
       <Feature
-        eyebrow="Investing isn’t spending"
+        eyebrow="Saving isn’t spending"
         title="Your best month of saving shouldn’t look like overspending."
-        body="Most apps add everything up into one scary number. Three Bucks keeps three: what you lived on, what you invested and what you earned. Put $2,500 into index funds and your budget still says you’re doing fine, because you are."
+        body="Most apps add everything up into one scary number. Three Bucks keeps three: what you spent, what you saved and what came in. Move $2,500 into savings or index funds and your budget still says you’re doing fine, because you are."
         points={[
-          "Every category is spending, investing or income",
-          "Your budget only counts what you actually lived on",
+          "Every category is spending, saving or income",
+          "Your budget only counts what you actually spent",
           "Money back, like a refund or a roommate paying you, comes off your spending",
         ]}
       />
@@ -348,7 +360,7 @@ const EveryYear: React.FC = () => {
         <Reveal className="order-2 lg:order-1">
           <div className="relative mx-auto h-[560px] w-full max-w-[440px] sm:h-[640px]">
             <div ref={back} className="absolute left-0 top-0 w-[62%]">
-              <Phone name="11_history" alt="History: every year with its lived, invested and earned totals" />
+              <Phone name="11_history" alt="History: every year with its spent, saved and earned totals" />
             </div>
             <div ref={front} className="absolute bottom-0 right-0 w-[62%]">
               <Phone name="12_year" alt="One year: a monthly chart, totals and the top categories" />
@@ -364,6 +376,7 @@ const EveryYear: React.FC = () => {
               "Every past year, with its own totals and chart",
               "Tap any month to see exactly what happened",
               "Search and filter: “costco”, “> 100”, only split bills",
+              "Bring your old sheet: import .xlsx or .csv, export any year",
             ]}
           />
         </Reveal>
@@ -421,25 +434,26 @@ const Plan: React.FC = () => (
       <Reveal>
         <Eyebrow>A plan in a minute</Eyebrow>
         <h2 className="mx-auto mt-4 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl">
-          Tell it what you earn. It tells you what’s safe to spend.
+          Salary or not, it tells you what’s safe to spend.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-tb-muted">
-          A short setup asks about your pay, your monthly spending and what you’re saving for, then splits
-          your income into live on, set aside and unplanned. Every morning, Home shows what’s safe to spend today.
+          A short setup asks whether money comes in regularly, varies, or doesn’t, then how much you want to
+          spend and what you’re saving for. No paycheck? Skip straight to a budget to aim for. Every morning,
+          Home shows what’s safe to spend today.
         </p>
       </Reveal>
       <Reveal delay={150}>
         <div className="tb-fan mx-auto mt-16 grid max-w-3xl grid-cols-3 items-end">
-          <Phone name="02_income" alt="Setup: take-home pay every two weeks with its monthly equivalent" />
-          <Phone name="07_plan" alt="Setup: the monthly plan split into live on, set aside and unplanned" className="relative z-10" />
+          <Phone name="02_income" alt="Setup: does money come in regularly? About the same, it varies, or no regular income" />
+          <Phone name="07_plan" alt="Setup: the monthly plan, split into what you spend, what you save and what's left" className="relative z-10" />
           <Phone name="04_goals" alt="Setup: picking goals and a monthly savings target" />
         </div>
       </Reveal>
       <div className="mx-auto mt-16 grid max-w-3xl gap-4 text-left sm:grid-cols-3">
         {[
-          { icon: Layers, title: "Paid every two weeks?", body: "Weekly, biweekly or twice a month, turned into a real monthly number." },
+          { icon: Layers, title: "No salary? No problem.", body: "Home makers, students and retirees pick “No regular income” and just set a budget to aim for." },
           { icon: CalendarRange, title: "Safe to spend today", body: "What’s left of this month’s budget, divided by the days left." },
-          { icon: Tags, title: "Your categories", body: "Start with the common ones, then add, recolor and archive your own." },
+          { icon: Tags, title: "Your categories", body: "Start with the common ones, Savings included, then add, recolor and archive your own." },
         ].map(({ icon: Icon, title, body }, i) => (
           <Reveal key={title} delay={i * 100}>
             <div className="h-full rounded-[16px] bg-tb-card p-5">

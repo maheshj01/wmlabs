@@ -25,6 +25,21 @@
 }
 
 /* ---- Phones ---- */
+/* Switching Android and iPhone swaps the image; fade the new one in. */
+.tb-shot-in {
+  animation: tb-shot-in 0.45s ease-out;
+}
+
+@keyframes tb-shot-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 .tb-phone {
   filter: drop-shadow(0 30px 40px rgba(21, 23, 26, 0.18));
 }
@@ -258,6 +273,7 @@
   .tb-caret,
   .tb-pop,
   .tb-spin,
+  .tb-shot-in,
   .tb-bill-drift,
   .tb-screen,
   .tb-grow,

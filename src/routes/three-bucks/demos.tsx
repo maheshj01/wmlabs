@@ -19,9 +19,9 @@ export const moneyWhole = (cents: number) => usdWhole.format(cents / 100);
 export type Kind = "lived" | "invested" | "earned";
 
 export const KIND: Record<Kind, { label: string; text: string; soft: string; bar: string }> = {
-  lived: { label: "Lived", text: "text-tb-lived", soft: "bg-tb-lived-soft", bar: "bg-tb-lived" },
+  lived: { label: "Spent", text: "text-tb-lived", soft: "bg-tb-lived-soft", bar: "bg-tb-lived" },
   invested: {
-    label: "Invested",
+    label: "Saved",
     text: "text-tb-invested",
     soft: "bg-tb-invested-soft",
     bar: "bg-tb-invested",
@@ -100,7 +100,7 @@ interface Sample {
 
 const SAMPLES: Sample[] = [
   { text: "costco 52 split", note: "Costco", emoji: "🛒", tile: "#E8F3E4", category: "Food", kind: "lived", cents: 5200, split: 2 },
-  { text: "VOO 400", note: "VOO", emoji: "📈", tile: "#E7EBFF", category: "Investment", kind: "invested", cents: 40000 },
+  { text: "savings 300", note: "Savings", emoji: "🐷", tile: "#E4F4EC", category: "Savings", kind: "invested", cents: 30000 },
   { text: "trader joes 23.80", note: "Trader joes", emoji: "🛒", tile: "#E8F3E4", category: "Food", kind: "lived", cents: 2380 },
   { text: "paycheck 2100", note: "Paycheck", emoji: "💼", tile: "#FBF0DC", category: "Salary", kind: "earned", cents: 210000 },
   { text: "gas 38.60", note: "Gas", emoji: "🚗", tile: "#E3EEFB", category: "Car", kind: "lived", cents: 3860 },
@@ -225,7 +225,7 @@ export const BucketsDemo: React.FC = () => {
               cents={scale(lumped)}
               of={MONTH.budget}
               kind="warn"
-              note={`Over your ${moneyWhole(MONTH.budget)} budget by ${moneyWhole(lumped - MONTH.budget)}. Except most of it went into index funds.`}
+              note={`Over your ${moneyWhole(MONTH.budget)} budget by ${moneyWhole(lumped - MONTH.budget)}. Except most of it went into savings.`}
             />
             <div className="rounded-[14px] bg-tb-warn-soft px-4 py-3 text-sm text-tb-warn">
               Your best month of saving looks like your worst month of spending.
@@ -234,14 +234,14 @@ export const BucketsDemo: React.FC = () => {
         ) : (
           <>
             <Bar
-              label="Lived"
+              label="Spent"
               cents={scale(MONTH.lived)}
               of={MONTH.budget}
               kind="lived"
-              note={`${Math.round((MONTH.lived / MONTH.budget) * 100)}% of your ${moneyWhole(MONTH.budget)} living budget`}
+              note={`${Math.round((MONTH.lived / MONTH.budget) * 100)}% of your ${moneyWhole(MONTH.budget)} monthly budget`}
             />
             <Bar
-              label="Invested"
+              label="Saved"
               cents={scale(MONTH.invested)}
               of={MONTH.earned}
               kind="invested"

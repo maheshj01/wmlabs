@@ -8,7 +8,7 @@ import { money, moneyWhole, useTween } from "./demos";
 /* ------------------------------------------------------------------ */
 
 type Kind = "spending" | "investing" | "income";
-type CatId = "food" | "housing" | "car" | "fun" | "bills" | "shopping" | "invest" | "salary" | "misc";
+type CatId = "food" | "housing" | "car" | "fun" | "bills" | "shopping" | "savings" | "invest" | "salary" | "misc";
 
 const CATS: Record<CatId, { name: string; emoji: string; tile: string; kind: Kind }> = {
   food: { name: "Food", emoji: "🛒", tile: "#E8F3E4", kind: "spending" },
@@ -18,6 +18,7 @@ const CATS: Record<CatId, { name: string; emoji: string; tile: string; kind: Kin
   bills: { name: "Bills", emoji: "⚡", tile: "#FFF4D6", kind: "spending" },
   shopping: { name: "Shopping", emoji: "🛍️", tile: "#FBE7EE", kind: "spending" },
   misc: { name: "Misc", emoji: "📦", tile: "#F1EEE8", kind: "spending" },
+  savings: { name: "Savings", emoji: "🐷", tile: "#E4F4EC", kind: "investing" },
   invest: { name: "Investment", emoji: "📈", tile: "#E7EBFF", kind: "investing" },
   salary: { name: "Salary", emoji: "💼", tile: "#FBF0DC", kind: "income" },
 };
@@ -30,6 +31,7 @@ const LEARNED: Array<[RegExp, CatId]> = [
   [/movie|netflix|spotify|concert|game/, "fun"],
   [/electric|wifi|internet|verizon|phone|power/, "bills"],
   [/amazon|target|shoes|shirt|ikea/, "shopping"],
+  [/saving|emergency|rainy/, "savings"],
   [/voo|qqq|vti|stock|etf|index|401k|ira|invest/, "invest"],
   [/pay ?check|salary|bonus/, "salary"],
 ];
@@ -83,7 +85,7 @@ const SEED: Entry[] = [
   { id: 1, note: "Rent", cat: "housing", cents: 145000, split: 1, back: false, day: day(1) },
   { id: 2, note: "Paycheck", cat: "salary", cents: 210000, split: 1, back: false, day: day(1) },
   { id: 3, note: "Internet", cat: "bills", cents: 5500, split: 1, back: false, day: day(2) },
-  { id: 4, note: "Index fund", cat: "invest", cents: 40000, split: 1, back: false, day: day(3) },
+  { id: 4, note: "Savings", cat: "savings", cents: 40000, split: 1, back: false, day: day(3) },
   { id: 5, note: "Utilities share back", cat: "bills", cents: 4500, split: 1, back: true, day: day(5) },
   { id: 6, note: "Costco", cat: "food", cents: 5280, split: 2, back: false, day: day(6) },
   { id: 7, note: "Electricity", cat: "bills", cents: 6125, split: 1, back: false, day: day(8) },
@@ -95,7 +97,7 @@ const SEED: Entry[] = [
   { id: 13, note: "Paycheck", cat: "salary", cents: 210000, split: 1, back: false, day: day(16) },
 ];
 
-const TRY = ["costco 52 split", "tacos 18", "VOO 250", "uber 23.40", "paycheck 2100"];
+const TRY = ["costco 52 split", "tacos 18", "savings 250", "uber 23.40", "paycheck 2100"];
 
 type Tab = "home" | "activity" | "people" | "history";
 
@@ -127,7 +129,7 @@ export const TryItPhone: React.FC = () => {
     setSheet(false);
     setTab("home");
     const kind = CATS[e.cat].kind;
-    const label = kind === "spending" ? "Lived" : kind === "investing" ? "Invested" : "Earned";
+    const label = kind === "spending" ? "Spent" : kind === "investing" ? "Saved" : "Earned";
     setToast(`Added to ${label}. Your budget ${kind === "spending" ? "updated" : "didn’t move"}.`);
     window.setTimeout(() => setToast(null), 2600);
   };
@@ -273,7 +275,7 @@ const HomeScreen: React.FC<{
         <p className="text-[21px] font-semibold tracking-tight">{hello}, Maya</p>
       </div>
       <Card>
-        <p className="text-[11px] text-tb-muted">Living spend · {MONTH}</p>
+        <p className="text-[11px] text-tb-muted">Spent · {MONTH}</p>
         <p className="tb-num mt-0.5 text-[34px] font-semibold leading-none tracking-tight">
           {whole}
           <span className="text-[18px] text-tb-muted">.{cents}</span>
@@ -297,8 +299,8 @@ const HomeScreen: React.FC<{
       </Card>
       <div className="grid grid-cols-3 gap-2">
         {[
-          { label: "Lived", v: lived, cls: "bg-tb-lived-soft text-tb-lived" },
-          { label: "Invested", v: invested, cls: "bg-tb-invested-soft text-tb-invested" },
+          { label: "Spent", v: lived, cls: "bg-tb-lived-soft text-tb-lived" },
+          { label: "Saved", v: invested, cls: "bg-tb-invested-soft text-tb-invested" },
           { label: "Earned", v: earned, cls: "bg-tb-earned-soft text-tb-earned" },
         ].map(({ label, v, cls }) => (
           <div key={label} className={`rounded-[14px] px-2.5 py-2 ${cls}`}>
@@ -322,7 +324,7 @@ const HomeScreen: React.FC<{
 const FILTERS: Array<[string, (e: Entry) => boolean]> = [
   ["All", () => true],
   ["Spending", (e) => CATS[e.cat].kind === "spending"],
-  ["Investing", (e) => CATS[e.cat].kind === "investing"],
+  ["Saving", (e) => CATS[e.cat].kind === "investing"],
   ["Income", (e) => CATS[e.cat].kind === "income"],
   ["Split", (e) => e.split > 1],
 ];
@@ -447,11 +449,11 @@ const HistoryScreen: React.FC<{ lived: number; invested: number; earned: number 
         </div>
         <div className="mt-3 grid grid-cols-3 gap-2 text-[10px]">
           <div>
-            <p className="text-tb-lived">Lived</p>
+            <p className="text-tb-lived">Spent</p>
             <p className="tb-num text-[12.5px] font-semibold">{moneyWhole(livedYear)}</p>
           </div>
           <div>
-            <p className="text-tb-invested">Invested</p>
+            <p className="text-tb-invested">Saved</p>
             <p className="tb-num text-[12.5px] font-semibold">{moneyWhole(investYear)}</p>
           </div>
           <div>
@@ -464,11 +466,11 @@ const HistoryScreen: React.FC<{ lived: number; invested: number; earned: number 
         <p className="text-[15px] font-semibold">{NOW.getFullYear() - 1}</p>
         <div className="mt-2 grid grid-cols-3 gap-2 text-[10px]">
           <div>
-            <p className="text-tb-lived">Lived</p>
+            <p className="text-tb-lived">Spent</p>
             <p className="tb-num text-[12.5px] font-semibold">$18,065</p>
           </div>
           <div>
-            <p className="text-tb-invested">Invested</p>
+            <p className="text-tb-invested">Saved</p>
             <p className="tb-num text-[12.5px] font-semibold">$7,800</p>
           </div>
           <div>
@@ -476,7 +478,7 @@ const HistoryScreen: React.FC<{ lived: number; invested: number; earned: number 
             <p className="tb-num text-[12.5px] font-semibold">$50,400</p>
           </div>
         </div>
-        <p className="mt-2 text-[10.5px] text-tb-muted">Average month this year vs last: ↓ 4% lived</p>
+        <p className="mt-2 text-[10.5px] text-tb-muted">Average month this year vs last: ↓ 4% spent</p>
       </Card>
     </div>
   );
