@@ -68,13 +68,12 @@ const ThreeBucksDeleteAccount: React.FC = () => {
             <ol className="space-y-3">
               <Step n={1}>Open Three Bucks and tap the gear on Home to open Settings.</Step>
               <Step n={2}>
-                Under Account, tap <B>Delete account</B>, then <B>Delete</B> to confirm.
+                Under Account, tap <B>Delete account</B>, or <B>Erase my data</B> if you never signed in.
               </Step>
-              <Step n={3}>If asked, sign in with Apple or Google once more to confirm it's you.</Step>
+              <Step n={3}>Read what will go, then hold the button until it fills.</Step>
             </ol>
             <p className="mt-4 text-sm text-tb-muted">
-              Delete account appears once you've signed in to split bills. If you never signed in, see “Never signed
-              in” below.
+              Changed your mind? Sign in again within 30 days and choose <B>Restore</B>.
             </p>
           </Card>
 
@@ -91,23 +90,23 @@ const ThreeBucksDeleteAccount: React.FC = () => {
                 <>Email the contact address on our store listing</>
               )}{" "}
               with the subject “{SUBJECT}”, from the Apple or Google address you signed in with, or include your
-              username. We'll confirm it's you and delete your account and all of its data, including your backed-up
-              entries and categories, within 30 days.
+              username. We'll confirm it's you and delete your account and all of its data within 30 days.
             </p>
           </Card>
 
-          <Card eyebrow="What happens" title="What is deleted">
+          <Card eyebrow="What happens" title="What is deleted, and when">
             <ul className="space-y-3">
               <li>
-                <B>Deleted in the app, right away:</B> your sign-in, your username and name, and your connections
-                with other people.
+                <B>Deleted:</B> your sign-in, your username and name, your connections and blocks, the phones you get
+                notifications on, and the backup of your entries and categories.
               </li>
               <li>
-                <B>Deleted when you email us:</B> all of the above, plus the backup of your entries and categories.
+                <B>Signed in with Apple or Google:</B> your account is paused at once and erased for good after 30
+                days. We email you when it's paused. Sign in again before then to bring it back.
               </li>
               <li>
-                <B>On your phone:</B> your entries, categories and settings stay on the phone until you uninstall the
-                app, which removes them.
+                <B>On your phone:</B> the app clears this phone when you delete. Uninstalling also removes everything
+                stored on it.
               </li>
               <li>
                 <B>Kept:</B> bills you already split stay visible to the other people on them, with your name as it was
@@ -115,8 +114,8 @@ const ThreeBucksDeleteAccount: React.FC = () => {
                 the other people's records too.
               </li>
               <li>
-                <B>Never signed in:</B> uninstalling removes everything from your phone. The backup made for that
-                install isn't linked to your name or email.
+                <B>Never signed in:</B> there's no way to come back to your data, so <B>Erase my data</B> deletes your
+                backup right away.
               </li>
             </ul>
           </Card>

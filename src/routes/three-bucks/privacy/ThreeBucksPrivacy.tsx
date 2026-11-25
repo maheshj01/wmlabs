@@ -3,7 +3,7 @@ import React from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useDocumentHead } from "../../../useDocumentHead";
 
-const EFFECTIVE = "18 November 2026";
+const EFFECTIVE = "25 November 2026";
 const CONTACT = process.env.REACT_APP_CONTACT_EMAIL;
 
 interface Block {
@@ -67,10 +67,10 @@ const SECTIONS: Block[] = [
       <>
         <p>
           Your <B>entries</B> (amount, date, note, category, how many ways a bill was split, and when each was
-          created and changed) and your <B>categories</B> (name, emoji, color, type and order) are stored on your
-          phone first and backed up to your own account in Google Firebase (Cloud Firestore), so they can be
-          restored. Every install gets an account automatically, with no sign-up, and only that account can read its
-          data.
+          created and changed, with a history of each edit) and your <B>categories</B> (name, emoji, color, type
+          and order) are stored on your phone first and backed up to your own account in Google Firebase (Cloud
+          Firestore), so they can be restored. Every install gets an account automatically, with no sign-up, and only
+          that account can read its data.
         </p>
       </>
     ),
@@ -104,6 +104,17 @@ const SECTIONS: Block[] = [
               <B>Settling up</B> records who paid whom, how much and when, visible to the two of you. No money moves
               through the app.
             </>,
+            <>
+              <B>Notifications</B> are optional. When you turn them on, each phone gets an ID from Firebase Cloud
+              Messaging, kept in your account, so we can tell you about a request, an accepted request, or a bill you're
+              added to or that changes. A notification shows the other person's name, the bill's title and your share.
+              Turn them off in Settings at any time.
+            </>,
+            <>
+              <B>Blocking and reporting.</B> Someone you block can't find you or send you a request. A report sends us
+              who you reported (their username and name), the reason, your note if you add one, and the bill if it's
+              about one. Only we read reports, to act on them.
+            </>,
           ]}
         />
       </>
@@ -117,6 +128,7 @@ const SECTIONS: Block[] = [
           <>No bank or card logins. Three Bucks never connects to your bank.</>,
           <>No analytics, crash reporting or advertising tools.</>,
           <>No contacts, location, camera or photos. Your phone's own camera app reads invite QR codes.</>,
+          <>Spreadsheets you import are read on your phone. Exports are files you share yourself.</>,
         ]}
       />
     ),
@@ -125,10 +137,12 @@ const SECTIONS: Block[] = [
     heading: "What we don't do",
     body: (
       <p>
-        We don't sell your data, show ads, or share your data with anyone except Google, whose Firebase services store
-        and sign in your account on our behalf. Their own policies apply:{" "}
-        <External href="https://policies.google.com/privacy">Google</External> and{" "}
-        <External href="https://firebase.google.com/support/privacy">Firebase</External>.
+        We don't sell your data, show ads, or share your data with anyone except the services that run the app on our
+        behalf: Google's Firebase stores your account, signs you in and delivers notifications, and Resend sends the
+        emails about your account being deleted or restored. Their own policies apply:{" "}
+        <External href="https://policies.google.com/privacy">Google</External>,{" "}
+        <External href="https://firebase.google.com/support/privacy">Firebase</External> and{" "}
+        <External href="https://resend.com/legal/privacy-policy">Resend</External>.
       </p>
     ),
   },
@@ -142,12 +156,21 @@ const SECTIONS: Block[] = [
             <B>Settings, Sign out</B> signs you out of sharing. Your entries stay on your phone.
           </>,
           <>
-            <B>Settings, Delete account</B> deletes your sign-in, your username, your name and your connections. Bills
-            you already shared stay visible to the other people on them.
+            <B>Settings, Delete account</B> (signed in) pauses your account at once and erases it for good after 30
+            days: your sign-in, username, name, connections, blocks, notification IDs, and the backup of your entries
+            and categories. Sign in again before then to bring it back. We email you when it's paused and if it's
+            restored.
           </>,
           <>
-            To have your backed-up entries and categories deleted as well, email <Mail /> from the address you signed
-            in with, or include your username.
+            <B>Settings, Erase my data</B> (never signed in) erases your backup right away.
+          </>,
+          <>
+            Bills you already split, payments you recorded with someone and reports stay, because they're part of
+            other people's records too.
+          </>,
+          <>
+            <B>Accounts not opened for two years</B> are let go. Never signed in: erased. Signed in: we email you and
+            erase it 30 days later, unless you open the app.
           </>,
           <>
             No longer have the app? See{" "}
@@ -239,6 +262,7 @@ const ThreeBucksPrivacy: React.FC = () => {
           <List
             items={[
               "Your entries live on your phone and are backed up to your own account. Your income, budget and goals never leave your phone.",
+              "Delete your account at any time. It's erased for good 30 days later.",
               "Nothing is shared unless you split a bill, and then only with the people on it.",
               "No bank logins, no ads, no analytics. We don't sell your data.",
             ]}
