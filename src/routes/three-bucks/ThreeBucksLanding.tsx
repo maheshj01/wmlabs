@@ -106,8 +106,18 @@ const StoreButtons: React.FC<{ center?: boolean }> = ({ center = false }) => {
   }
   return (
     <div className={`flex flex-wrap items-center gap-3 ${center ? "justify-center" : ""}`}>
-      {APP_STORE_URL && <StoreButton href={APP_STORE_URL} store="apple" filled size="lg" />}
-      {PLAY_URL && <StoreButton href={PLAY_URL} store="play" filled={!APP_STORE_URL} size="lg" />}
+      {/* The visitor's own store comes first and filled. */}
+      {isAppleDevice() ? (
+        <>
+          {APP_STORE_URL && <StoreButton href={APP_STORE_URL} store="apple" filled size="lg" />}
+          {PLAY_URL && <StoreButton href={PLAY_URL} store="play" filled={!APP_STORE_URL} size="lg" />}
+        </>
+      ) : (
+        <>
+          {PLAY_URL && <StoreButton href={PLAY_URL} store="play" filled size="lg" />}
+          {APP_STORE_URL && <StoreButton href={APP_STORE_URL} store="apple" filled={!PLAY_URL} size="lg" />}
+        </>
+      )}
       {!APP_STORE_URL && <SoonPill store="apple" />}
       {!PLAY_URL && <SoonPill store="play" />}
     </div>

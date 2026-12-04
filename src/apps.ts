@@ -20,6 +20,6 @@ export const APPS: AppEntry[] = [
     tagline: "Know where every buck goes. Expenses in one line, saving kept apart.",
     path: "/three-bucks",
     icon: "/three-bucks/icon.webp",
-    platforms: "Android · iPhone coming soon",
+    platforms: "iPhone · Android",
   },
 ];
