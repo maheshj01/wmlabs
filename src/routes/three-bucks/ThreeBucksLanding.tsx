@@ -15,7 +15,7 @@ import { Link } from "react-router-dom";
 import { useDocumentHead } from "../../useDocumentHead";
 import { useInView, useParallax } from "../epoch/landing/hooks";
 import { BillsBackdrop, FannedMark } from "./art";
-import { BucketsDemo, KIND, QUICK_ENTRIES, QuickEntryCard, SplitDemo, SyncCard } from "./demos";
+import { BucketsDemo, KIND, QUICK_ENTRIES, QuickEntryCard, SplitDemo, SyncCard, money } from "./demos";
 import { PlatformProvider, PlatformSwitch, SHOT_SIZE, usePlatform } from "./platform";
 import { TryItPhone } from "./TryItPhone";
 import { isAppleDevice } from "../epoch/stores";
@@ -43,7 +43,7 @@ const ThreeBucksLanding: React.FC = () => {
   useDocumentHead({
     title: "Three Bucks · Know where every buck goes",
     description:
-      "Log an expense in one line, keep saving apart from spending, and split bills with friends. An offline-first expense tracker for iPhone and Android.",
+      "Log an expense in a few taps, keep saving apart from spending, and split bills with friends. An offline-first expense tracker for iPhone and Android.",
     icon: `${process.env.PUBLIC_URL}/three-bucks/favicon.png`,
     appleTouchIcon: `${process.env.PUBLIC_URL}/three-bucks/apple-touch-icon.png`,
     themeColor: "#FAF9F6",
@@ -263,8 +263,8 @@ const Hero: React.FC = () => (
         </Reveal>
         <Reveal delay={120}>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-tb-muted">
-            Type “costco 52 split” and you’re done. Three Bucks fills in the amount, the split and the
-            category, and keeps what you spend, what you save and what comes in apart.
+            Tap in the amount, add a note if you like, and Three Bucks suggests the category from how you filed
+            similar notes before. It keeps what you spend, what you save and what comes in apart.
           </p>
         </Reveal>
         <Reveal delay={240}>
@@ -296,12 +296,12 @@ const Hero: React.FC = () => (
 
 const Marquee: React.FC = () => {
   const items = [
-    ...QUICK_ENTRIES,
-    { text: "phone plan 32", emoji: "📱", kind: "lived" as const },
-    { text: "movie 18", emoji: "🎬", kind: "lived" as const },
-    { text: "QQQ 250", emoji: "📈", kind: "invested" as const },
-    { text: "thai 14.75", emoji: "🍜", kind: "lived" as const },
-    { text: "refund 24", emoji: "↩︎", kind: "lived" as const },
+    ...QUICK_ENTRIES.map((s) => ({ text: `${s.text} · ${money(s.cents)}`, emoji: s.emoji, kind: s.kind })),
+    { text: "Phone plan · $32.00", emoji: "📱", kind: "lived" as const },
+    { text: "Movie night · $18.00", emoji: "🎬", kind: "lived" as const },
+    { text: "Index fund · $250.00", emoji: "📈", kind: "invested" as const },
+    { text: "Thai takeout · $14.75", emoji: "🍜", kind: "lived" as const },
+    { text: "Refund · +$24.00", emoji: "↩︎", kind: "lived" as const },
   ];
   const doubled = [...items, ...items];
   return (
@@ -327,9 +327,9 @@ const TryIt: React.FC = () => (
       <Feature
         eyebrow="Try it"
         title="Take it for a spin."
-        body="This is a working copy of the app with sample data. Tap the + and type something like “costco 52 split”, then watch the totals move. Nothing you type leaves this page."
+        body="This is a working copy of the app with sample data. Tap the +, enter an amount and a note like “Costco run”, and the category is suggested for you. Then watch the totals move. Nothing you type leaves this page."
         points={[
-          "No time to type? Tap one of the suggestions",
+          "No time to type? Tap one of the ready-made entries",
           "Put money into savings and watch your budget stay put",
           "Activity, People and History work too",
         ]}
@@ -516,7 +516,7 @@ const FinalCta: React.FC = () => (
       <FannedMark size={88} className="mx-auto" />
       <h2 className="mx-auto mt-8 max-w-3xl text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
         Every buck, accounted for.
-        <span className="block text-tb-lived">In one line.</span>
+        <span className="block text-tb-lived">In a few taps.</span>
       </h2>
       <div className="mt-10">
         <StoreButtons center />

@@ -17,7 +17,7 @@ export const APPS: AppEntry[] = [
   },
   {
     name: "Three Bucks",
-    tagline: "Know where every buck goes. Expenses in one line, saving kept apart.",
+    tagline: "Know where every buck goes. Expenses in a few taps, saving kept apart.",
     path: "/three-bucks",
     icon: "/three-bucks/icon.webp",
     platforms: "iPhone · Android",

@@ -51,24 +51,10 @@ const newestFirst = (a: Entry, b: Entry) => b.day - a.day || b.id - a.id;
 
 const share = (e: Entry) => Math.round(e.cents / e.split) * (e.back ? -1 : 1);
 
-function parse(text: string) {
+/** The note is plain text; it only suggests a category. */
+function suggestCategory(text: string): CatId | undefined {
   const lower = text.toLowerCase();
-  const amount = lower.match(/\$?(\d+(?:\.\d{1,2})?)(?!.*\d)/);
-  const splitMatch = lower.match(/\bsplit(?:\s+(\d))?\b/);
-  const back = /\b(back|refund)\b/.test(lower);
-  const words = text
-    .replace(/\$?\d+(?:\.\d{1,2})?/g, "")
-    .replace(/\bsplit(\s+\d)?\b/gi, "")
-    .trim()
-    .replace(/\s+/g, " ");
-  const cat = LEARNED.find(([re]) => re.test(lower))?.[1];
-  return {
-    cents: amount ? Math.round(parseFloat(amount[1]) * 100) : null,
-    split: splitMatch ? Math.min(6, Math.max(2, Number(splitMatch[1] ?? 2))) : null,
-    back,
-    note: words ? words[0].toUpperCase() + words.slice(1) : "",
-    cat,
-  };
+  return LEARNED.find(([re]) => re.test(lower))?.[1];
 }
 
 const NOW = new Date();
@@ -97,7 +83,14 @@ const SEED: Entry[] = [
   { id: 13, note: "Paycheck", cat: "salary", cents: 210000, split: 1, back: false, day: day(16) },
 ];
 
-const TRY = ["costco 52 split", "tacos 18", "savings 250", "uber 23.40", "paycheck 2100"];
+/** Ready-made entries for visitors who'd rather not type. */
+const TRY: Array<{ note: string; amount: string }> = [
+  { note: "Costco run", amount: "52" },
+  { note: "Tacos", amount: "18" },
+  { note: "Moved to savings", amount: "250" },
+  { note: "Uber home", amount: "23.40" },
+  { note: "Paycheck", amount: "2100" },
+];
 
 type Tab = "home" | "activity" | "people" | "history";
 
@@ -501,11 +494,8 @@ const AddSheet: React.FC<{ onClose: () => void; onSave: (e: Omit<Entry, "id" | "
 
   const onNote = (text: string) => {
     setNote(text);
-    const p = parse(text);
-    if (p.cents !== null) setAmount(String(p.cents / 100));
-    if (p.split) setSplit(p.split);
-    if (p.back) setBack(true);
-    if (!picked && p.cat) setCat(p.cat);
+    const suggested = suggestCategory(text);
+    if (!picked && suggested) setCat(suggested);
   };
 
   const key = (k: string) =>
@@ -520,8 +510,7 @@ const AddSheet: React.FC<{ onClose: () => void; onSave: (e: Omit<Entry, "id" | "
 
   const save = () => {
     if (!cat || cents <= 0) return;
-    const p = parse(note);
-    onSave({ note: p.cents !== null || p.split ? p.note : note.trim(), cat, cents, split, back });
+    onSave({ note: note.trim(), cat, cents, split, back });
   };
 
   const label = !cents ? "Enter an amount" : !cat ? "Pick a category" : `Save ${money(yours)} · ${CATS[cat].name}`;
@@ -548,19 +537,22 @@ const AddSheet: React.FC<{ onClose: () => void; onSave: (e: Omit<Entry, "id" | "
         <input
           value={note}
           onChange={(e) => onNote(e.target.value)}
-          placeholder="Type it all: costco 52 split"
+          placeholder="Add a note"
           className="min-w-0 flex-1 bg-transparent text-[12.5px] outline-none placeholder:text-tb-muted"
         />
       </label>
       <div className="tb-noscroll -mx-4 mt-1.5 flex gap-1.5 overflow-x-auto px-4">
         {TRY.map((t) => (
           <button
-            key={t}
+            key={t.note}
             type="button"
-            onClick={() => onNote(t)}
+            onClick={() => {
+              setAmount(t.amount);
+              onNote(t.note);
+            }}
             className="shrink-0 rounded-full bg-tb-sunk px-2.5 py-1 text-[10.5px] font-medium text-tb-muted hover:text-tb-ink"
           >
-            {t}
+            {t.note} · ${t.amount}
           </button>
         ))}
       </div>

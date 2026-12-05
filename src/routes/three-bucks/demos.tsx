@@ -84,27 +84,26 @@ const Segmented: React.FC<{
 );
 
 /* ------------------------------------------------------------------ */
-/* Hero: quick entry types itself and fills the rest in                */
+/* Hero: a note types itself, the amount comes from the number pad and */
+/* the category is suggested from how similar notes were filed before. */
 /* ------------------------------------------------------------------ */
 
 interface Sample {
   text: string;
-  note: string;
   emoji: string;
   tile: string;
   category: string;
   kind: Kind;
   cents: number;
-  split?: number;
 }
 
 const SAMPLES: Sample[] = [
-  { text: "costco 52 split", note: "Costco", emoji: "🛒", tile: "#E8F3E4", category: "Food", kind: "lived", cents: 5200, split: 2 },
-  { text: "savings 300", note: "Savings", emoji: "🐷", tile: "#E4F4EC", category: "Savings", kind: "invested", cents: 30000 },
-  { text: "trader joes 23.80", note: "Trader joes", emoji: "🛒", tile: "#E8F3E4", category: "Food", kind: "lived", cents: 2380 },
-  { text: "paycheck 2100", note: "Paycheck", emoji: "💼", tile: "#FBF0DC", category: "Salary", kind: "earned", cents: 210000 },
-  { text: "gas 38.60", note: "Gas", emoji: "🚗", tile: "#E3EEFB", category: "Car", kind: "lived", cents: 3860 },
-  { text: "rent 1450", note: "Rent", emoji: "🏠", tile: "#EDE9FB", category: "Housing", kind: "lived", cents: 145000 },
+  { text: "Costco run", emoji: "🛒", tile: "#E8F3E4", category: "Food", kind: "lived", cents: 5200 },
+  { text: "Moved to savings", emoji: "🐷", tile: "#E4F4EC", category: "Savings", kind: "invested", cents: 30000 },
+  { text: "Trader Joe’s", emoji: "🛒", tile: "#E8F3E4", category: "Food", kind: "lived", cents: 2380 },
+  { text: "Paycheck", emoji: "💼", tile: "#FBF0DC", category: "Salary", kind: "earned", cents: 210000 },
+  { text: "Gas on the way home", emoji: "🚗", tile: "#E3EEFB", category: "Car", kind: "lived", cents: 3860 },
+  { text: "December rent", emoji: "🏠", tile: "#EDE9FB", category: "Housing", kind: "lived", cents: 145000 },
 ];
 
 export const QUICK_ENTRIES = SAMPLES;
@@ -114,13 +113,13 @@ export const QuickEntryCard: React.FC = () => {
   const sample = SAMPLES[index];
   const done = text === sample.text;
   const k = KIND[sample.kind];
-  const share = sample.split ? Math.round(sample.cents / sample.split) : sample.cents;
 
   return (
     <div className="w-full max-w-[380px] rounded-[24px] border border-tb-line bg-tb-card p-4 shadow-[0_30px_60px_-30px_rgba(21,23,26,0.35)]">
       <div className="flex items-center gap-3 rounded-[14px] border border-tb-line bg-tb-paper px-3.5 py-3">
-        <Sparkles className="h-4 w-4 shrink-0 text-tb-lived" aria-hidden />
-        <p className="min-w-0 flex-1 truncate font-medium" aria-live="off">
+        <span className="tb-num shrink-0 font-semibold">{money(sample.cents)}</span>
+        <span className="h-5 w-px shrink-0 bg-tb-line" aria-hidden />
+        <p className="min-w-0 flex-1 truncate" aria-live="off">
           {text}
           <span className="tb-caret" aria-hidden />
         </p>
@@ -136,26 +135,13 @@ export const QuickEntryCard: React.FC = () => {
               {sample.emoji}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate font-medium">{sample.note}</p>
+              <p className="truncate font-medium">{sample.category}</p>
               <div className="mt-0.5 flex items-center gap-1.5 text-[13px] text-tb-muted">
-                <span>{sample.category}</span>
-                <span className={`rounded-[6px] px-1.5 py-px text-[11px] font-semibold ${k.soft} ${k.text}`}>
-                  {k.label}
-                </span>
-                {sample.split && (
-                  <span className="rounded-[6px] bg-tb-lived-soft px-1.5 py-px text-[11px] font-bold text-tb-lived">
-                    ½
-                  </span>
-                )}
+                <Sparkles className="h-3.5 w-3.5 text-tb-lived" aria-hidden />
+                <span>suggested from your notes</span>
               </div>
             </div>
-            <div className="text-right">
-              <p className={`tb-num font-semibold ${sample.kind === "earned" ? "text-tb-earned" : sample.kind === "invested" ? "text-tb-invested" : ""}`}>
-                {sample.kind === "earned" ? "+" : ""}
-                {money(share)}
-              </p>
-              {sample.split && <p className="tb-num text-[12px] text-tb-muted">of {money(sample.cents)}</p>}
-            </div>
+            <span className={`rounded-[6px] px-1.5 py-px text-[11px] font-semibold ${k.soft} ${k.text}`}>{k.label}</span>
           </div>
         )}
       </div>
